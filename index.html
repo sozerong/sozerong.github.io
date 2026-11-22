@@ -38,7 +38,8 @@ p{margin:0}
 .st{position:absolute;width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .st span{display:block;width:20px;height:20px;border-radius:10px;background:#fff;border:4px solid;transition:transform .15s}
 .st.inter{height:56px}.st.inter span{width:24px;height:42px;border-radius:12px;border-color:#1F2937!important}
-.st.award span{box-shadow:0 0 0 3px #fff,0 0 0 6px #D4A72C}
+.st.award span{background:#F5C542;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#7A5300}
+.lbl em{font:normal 700 10px 'IBM Plex Sans KR',sans-serif;color:#7A5300;background:#FDF3D7;border-radius:3px;padding:0 2px;margin-right:3px}
 .st[aria-pressed="true"] span{box-shadow:0 0 0 4px #fff,0 0 0 7px #111827;transform:scale(1.15)}
 .st:focus-visible{outline:2px solid #111827;outline-offset:2px;border-radius:8px}
 .lineno{position:absolute;width:34px;height:34px;border-radius:50%;color:#fff;font:700 15px 'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff}
@@ -138,7 +139,7 @@ fetch('data/projects.json').then(r => r.json()).then(D => {
   $('stats').innerHTML = [[S.filter(s => s.proj).length, '프로젝트'], [contests.length, '공모전 도전'], [S.filter(s => s.award).length, '수상'], [D.repoCount, 'GitHub 저장소']]
     .map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join('');
   $('legend').innerHTML = ORDER.map(k => `<span><span class="badge" style="background:${L[k].color}">${L[k].no}</span>${L[k].name}</span>`).join('') +
-    `<span style="margin-left:auto"><span class="dot" style="width:14px;height:14px;background:#fff;border:3px solid #6B7280;box-shadow:0 0 0 2px #fff,0 0 0 5px #D4A72C"></span>수상</span>` +
+    `<span style="margin-left:auto"><span class="dot" style="width:18px;height:18px;background:#F5C542;border:3px solid #6B7280;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#7A5300">★</span>수상한 프로젝트</span>` +
     `<span><span style="width:14px;height:24px;border-radius:7px;border:3px solid #1F2937"></span>환승 (두 분야에 걸친 프로젝트)</span>`;
 
   // 노선도: 노선 경로는 역 위치에서 계산
@@ -162,8 +163,8 @@ fetch('data/projects.json').then(r => r.json()).then(D => {
     S.map(s => {
       const top = s.lt != null ? s.y + s.lt : s.y + { up: -56, up2: -92, down: 18 }[s.lab];
       const h = s.inter ? 56 : 44;
-      return `<div class="lbl" style="left:${s.x}px;top:${top}px"><b>${esc(s.label || s.name)}</b><i>${esc(s.short)}</i></div>` +
-        `<button type="button" class="st${s.inter ? ' inter' : ''}${s.award ? ' award' : ''}" data-id="${s.id}" aria-label="${esc(s.name)}" aria-pressed="false" style="left:${s.x - 22}px;top:${s.y - h / 2}px"><span style="border-color:${L[s.line].color}"></span></button>`;
+      return `<div class="lbl" style="left:${s.x}px;top:${top}px"><b>${esc(s.label || s.name)}</b><i>${s.award ? `<em>${esc(s.award)}</em>` : ''}${esc(s.short)}</i></div>` +
+        `<button type="button" class="st${s.inter ? ' inter' : ''}${s.award ? ' award' : ''}" data-id="${s.id}" aria-label="${esc(s.name)}" aria-pressed="false" style="left:${s.x - 22}px;top:${s.y - h / 2}px"><span style="border-color:${L[s.line].color}">${s.award ? '★' : ''}</span></button>`;
     }).join('');
 
   function select(id, scroll) {
