@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>노영래의 개발 노선도</title>
+<meta name="description" content="2023년부터 진행한 프로젝트와 공모전을 분야별 노선으로 정리한 개발 기록">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111827;font-family:'IBM Plex Sans KR',system-ui,sans-serif}
+a{color:#0052A4}a:hover{color:#002F5F}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1328px;margin:0 auto;padding:72px 32px 96px;display:flex;flex-direction:column;gap:64px}
+h1{margin:0;font-size:clamp(36px,6vw,56px);line-height:1.12;letter-spacing:-.03em}
+h2{margin:0;font-size:30px;letter-spacing:-.02em}
+h3{margin:0}
+p{margin:0}
+.muted{color:#4B5563}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
+.intro{display:flex;flex-direction:column;gap:14px;max-width:680px}
+.intro p.lead{font-size:17px;line-height:1.7;color:#374151}
+.stats{display:flex;gap:32px;flex-wrap:wrap}
+.stat b{display:block;font-family:'JetBrains Mono',monospace;font-size:40px;line-height:1}
+.stat span{font-size:14px;color:#4B5563}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;padding-top:20px;border-top:1px solid #E5E7EB}
+.legend span{display:flex;align-items:center;gap:8px}
+.badge{width:24px;height:24px;border-radius:50%;color:#fff;font:700 13px 'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center}
+.card-map{border:1px solid #E5E7EB;border-radius:20px;overflow:hidden}
+.scroll{overflow-x:auto;padding:24px 32px 8px}
+.map{position:relative;width:1200px;height:690px;margin:0 auto}
+.map svg{position:absolute;left:0;top:0}
+.lbl{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap;pointer-events:none;background:rgba(255,255,255,.92);border-radius:4px;padding:1px 5px;line-height:1.35}
+.lbl b{display:block;font-size:13px;font-weight:600;color:#1F2937}
+.lbl i{display:block;font:normal 11px 'JetBrains Mono',monospace;color:#4B5563}
+.st{position:absolute;width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.st span{display:block;width:20px;height:20px;border-radius:10px;background:#fff;border:4px solid;transition:transform .15s}
+.st.inter{height:56px}.st.inter span{width:24px;height:42px;border-radius:12px;border-color:#1F2937!important}
+.st.award span{box-shadow:0 0 0 3px #fff,0 0 0 6px #D4A72C}
+.st[aria-pressed="true"] span{box-shadow:0 0 0 4px #fff,0 0 0 7px #111827;transform:scale(1.15)}
+.st:focus-visible{outline:2px solid #111827;outline-offset:2px;border-radius:8px}
+.lineno{position:absolute;width:34px;height:34px;border-radius:50%;color:#fff;font:700 15px 'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff}
+.detail{border-top:1px solid #E5E7EB;padding:32px;display:flex;flex-wrap:wrap;gap:32px}
+.detail .main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.detail .side{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.detail h2{font-size:32px;line-height:1.25}
+.desc{font-size:16px;line-height:1.75;color:#374151}
+.tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#1F2937;border-radius:999px;padding:3px 11px;border:1px solid}
+.dot{display:inline-block;flex-shrink:0;width:10px;height:10px;border-radius:50%}
+.res{font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px;color:#4B5563;background:#F3F4F6}
+.res.won{color:#7A5300;background:#FDF3D7}
+.tech{display:flex;gap:12px;align-items:baseline;background:#F3F4F6;border-radius:10px;padding:12px 16px}
+.tech b{font-size:13px;white-space:nowrap}.tech span{font-size:15px;line-height:1.6;color:#1F2937}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font:13px 'JetBrains Mono',monospace;border:1px solid #D1D5DB;border-radius:6px;padding:4px 9px}
+.sec{display:flex;flex-direction:column;gap:24px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+.box{border:1px solid #E5E7EB;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.feat{border-top-width:6px;border-radius:16px;padding:24px}
+.feat h3{font-size:22px}.feat .desc{font-size:15px}
+.feat .tp{border-top:1px solid #E5E7EB;padding-top:12px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.6}
+.sq{display:inline-block;width:22px;height:22px;border-radius:5px;background:#fff;border:2px solid #9CA3AF}
+.sq.won{background:#D4A72C;border-color:#D4A72C}
+.clist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.clist li{display:flex;justify-content:space-between;gap:8px}
+.year-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid #111827;padding-bottom:10px}
+.year-head b{font:700 34px/1 'JetBrains Mono',monospace}
+button.ycard{font:inherit;color:inherit;text-align:left;cursor:pointer;border:1px solid #E5E7EB;border-radius:12px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:8px}
+button.ycard:hover{border-color:#9CA3AF}
+.ycard .desc{font-size:14px;line-height:1.65}
+footer{border-top:1px solid #E5E7EB;padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#4B5563}
+@media (max-width:640px){.wrap{padding:48px 20px 72px}.scroll{padding:16px}.detail{padding:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header style="display:flex;flex-direction:column;gap:28px">
+  <div class="head">
+    <div class="intro">
+      <p class="mono muted" style="font-size:14px">2023.04 ~ 현재 · github.com/sozerong</p>
+      <h1>노영래의 개발 노선도</h1>
+      <p class="lead">2023년 학과 개발자 동아리 창설부터 지금까지 진행한 프로젝트와 공모전을 분야별 노선으로 정리했습니다. 역을 선택하면 프로젝트 소개를 볼 수 있습니다.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="legend" id="legend"></div>
+</header>
+
+<section class="card-map" aria-label="프로젝트 노선도">
+  <div class="scroll"><div class="map" id="map"></div></div>
+  <div class="detail" id="detail" aria-live="polite"></div>
+</section>
+
+<section class="sec">
+  <div class="sec-head"><h2>공모전 도전 기록</h2><p class="muted" id="contestSum" style="font-size:15px"></p></div>
+  <div class="grid" id="contests" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"></div>
+</section>
+
+<section class="sec">
+  <div class="sec-head"><h2>주요 프로젝트</h2><p class="muted" style="font-size:15px">데이터 처리와 서비스 운영 경험을 보여 주는 프로젝트 6개</p></div>
+  <div class="grid wide" id="featured"></div>
+</section>
+
+<section class="sec" style="gap:40px">
+  <h2>연도별 프로젝트</h2>
+  <div id="years" style="display:flex;flex-direction:column;gap:40px"></div>
+</section>
+
+<footer>
+  <span>노영래 · 상명대학교 스마트정보통신공학과</span>
+  <a href="https://github.com/sozerong">github.com/sozerong</a>
+</footer>
+</div>
+
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+fetch('data/projects.json').then(r => r.json()).then(D => {
+  const L = D.lines, ORDER = Object.keys(L), GH = D.github + '/';
+  const X = (y, m) => D.years[y][0] + (m - 0.5) / 12 * D.years[y][1];
+  const [uy, um, ud] = D.updated.split('-').map(Number);
+  const NOW = D.years[uy][0] + (um - 1 + ud / 30) / 12 * D.years[uy][1];
+  const S = D.stations.map(s => ({ ...s, x: X(s.year, s.m), y: s.inter ? 243 : L[s.line].y }));
+  const result = s => s.award || (s.contestFlag ? (s.pending ? '결과 발표 전' : '출품') : '');
+  const chip = k => `<span class="chip" style="background:${L[k].color}14;border-color:${L[k].color}55"><span class="dot" style="background:${L[k].color}"></span>${L[k].name}</span>`;
+  const resTag = (s, style = '') => result(s) ? `<span class="res${s.award ? ' won' : ''}" style="${style}">${esc(result(s))}</span>` : '';
+  const stack = s => (s.stack || []).map(t => `<span>${esc(t)}</span>`).join('');
+  const contests = S.filter(s => s.contestFlag);
+
+  // 상단 숫자, 범례
+  $('stats').innerHTML = [[S.filter(s => s.proj).length, '프로젝트'], [contests.length, '공모전 도전'], [S.filter(s => s.award).length, '수상'], [D.repoCount, 'GitHub 저장소']]
+    .map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join('');
+  $('legend').innerHTML = ORDER.map(k => `<span><span class="badge" style="background:${L[k].color}">${L[k].no}</span>${L[k].name}</span>`).join('') +
+    `<span style="margin-left:auto"><span class="dot" style="width:14px;height:14px;background:#fff;border:3px solid #6B7280;box-shadow:0 0 0 2px #fff,0 0 0 5px #D4A72C"></span>수상</span>` +
+    `<span><span style="width:14px;height:24px;border-radius:7px;border:3px solid #1F2937"></span>환승 (두 분야에 걸친 프로젝트)</span>`;
+
+  // 노선도: 노선 경로는 역 위치에서 계산
+  const first = {}, last = {};
+  S.forEach(s => [s.line, s.also].filter(Boolean).forEach(k => { first[k] = Math.min(first[k] ?? 1e9, s.x); last[k] = Math.max(last[k] ?? 0, s.x); }));
+  const cx = S.find(s => s.inter).x;
+  const path = {};
+  ORDER.forEach(k => path[k] = `M ${first[k] - 40} ${L[k].y} H ${last[k]}`);
+  path.data = `M ${first.data - 40} 130 H ${cx - 146} L ${cx - 40} 236 H ${cx + 40} L ${cx + 146} 130 H ${NOW}`;
+  path.web = `M ${first.web - 40} 370 H ${NOW}`;
+  const yrs = Object.entries(D.years);
+  $('map').innerHTML =
+    `<svg width="1200" height="690" viewBox="0 0 1200 690" aria-hidden="true">` +
+    yrs.map(([y, [x0, w]], i) => (i % 2 ? '' : `<rect x="${x0}" y="0" width="${w}" height="690" fill="#F8FAFC"/>`) + `<text x="${x0 + 12}" y="30" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" fill="#6B7280">${y}</text>`).join('') +
+    `<line x1="${NOW}" y1="44" x2="${NOW}" y2="670" stroke="#111827" stroke-width="1.5" stroke-dasharray="4 5"/>` +
+    `<text x="${NOW}" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">지금</text>` +
+    ORDER.map(k => `<path d="${path[k]}" stroke="${L[k].color}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join('') +
+    ['data', 'web'].map(k => `<path d="M ${NOW + 16} ${L[k].y} H 1182" stroke="${L[k].color}" stroke-width="10" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>`).join('') +
+    `</svg>` +
+    ORDER.map(k => `<span class="lineno" style="left:${first[k] - 58}px;top:${L[k].y - 17}px;background:${L[k].color}">${L[k].no}</span>`).join('') +
+    S.map(s => {
+      const top = s.lt != null ? s.y + s.lt : s.y + { up: -56, up2: -92, down: 18 }[s.lab];
+      const h = s.inter ? 56 : 44;
+      return `<div class="lbl" style="left:${s.x}px;top:${top}px"><b>${esc(s.label || s.name)}</b><i>${esc(s.short)}</i></div>` +
+        `<button type="button" class="st${s.inter ? ' inter' : ''}${s.award ? ' award' : ''}" data-id="${s.id}" aria-label="${esc(s.name)}" aria-pressed="false" style="left:${s.x - 22}px;top:${s.y - h / 2}px"><span style="border-color:${L[s.line].color}"></span></button>`;
+    }).join('');
+
+  function select(id, scroll) {
+    const s = S.find(v => v.id === id);
+    document.querySelectorAll('.st').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+    const links = [s.repo && `<a href="${GH}${esc(s.repo)}">GitHub 저장소</a>`, s.link && `<a href="${esc(s.link)}">${esc(s.linkLabel)}</a>`].filter(Boolean).join('');
+    $('detail').innerHTML =
+      `<div class="main"><div class="tags">${chip(s.line)}${s.also ? chip(s.also) : ''}${resTag(s)}<span class="mono muted" style="font-size:14px;margin-left:auto">${esc(s.date)}</span></div>` +
+      `<h2>${esc(s.name)}</h2>${s.contest ? `<p class="muted" style="font-size:14px">${esc(s.contest)}</p>` : ''}<p class="desc">${esc(s.desc)}</p>` +
+      (s.tech ? `<div class="tech"><b>기술 포인트</b><span>${esc(s.tech)}</span></div>` : '') + `</div>` +
+      `<div class="side">${s.stack ? `<div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:13px;color:#4B5563">사용 기술·데이터</b><div class="stack">${stack(s)}</div></div>` : ''}` +
+      `<div style="display:flex;flex-wrap:wrap;gap:16px;font-size:15px;font-weight:600">${links}</div></div>`;
+    if (scroll) document.querySelector('.card-map').scrollIntoView({ behavior: 'smooth' });
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) select(b.dataset.id, b.classList.contains('ycard')); });
+  select(location.hash.slice(1) && S.some(s => s.id === location.hash.slice(1)) ? location.hash.slice(1) : 'seoul');
+
+  // 공모전 기록
+  const YEARS = Object.keys(D.years).map(Number);
+  $('contestSum').textContent = `도전 ${contests.length}회 · 수상 ${contests.filter(s => s.award).length}회`;
+  $('contests').innerHTML = YEARS.map(y => {
+    const c = contests.filter(s => s.year === y).sort((a, b) => a.x - b.x);
+    return `<div class="box"><div style="display:flex;justify-content:space-between;align-items:baseline"><b class="mono" style="font-size:22px">${y}</b><span class="muted" style="font-size:13px">도전 ${c.length} · 수상 ${c.filter(s => s.award).length}</span></div>` +
+      `<div style="display:flex;flex-wrap:wrap;gap:6px">${c.map(s => `<span class="sq${s.award ? ' won' : ''}" title="${esc(s.label || s.name)}"></span>`).join('')}</div>` +
+      `<ul class="clist">${c.map(s => `<li><span>${esc(s.label || s.name)}</span><span style="white-space:nowrap;${s.award ? 'color:#7A5300;font-weight:700' : 'color:#4B5563'}">${esc(result(s))}</span></li>`).join('')}</ul></div>`;
+  }).join('');
+
+  // 주요 프로젝트
+  $('featured').innerHTML = S.filter(s => s.featured).sort((a, b) => a.featured - b.featured).map(s =>
+    `<article class="box feat" style="border-top-color:${L[s.line].color}"><div class="tags">${chip(s.line)}${resTag(s)}</div>` +
+    `<span class="mono muted" style="font-size:13px">${esc(s.date)}</span><h3>${esc(s.name)}</h3><p class="desc">${esc(s.desc)}</p>` +
+    `<div class="tp"><b style="font-size:12px;color:#4B5563">기술 포인트</b><span>${esc(s.tech)}</span></div>` +
+    `<div class="stack" style="margin-top:auto">${stack(s)}</div>${s.repo ? `<a href="${GH}${esc(s.repo)}" style="font-size:14px;font-weight:600">GitHub 저장소</a>` : ''}</article>`).join('');
+
+  // 연도별 카드 (누르면 노선도 소개로 이동)
+  $('years').innerHTML = YEARS.map(y => {
+    const items = S.filter(s => s.year === y).sort((a, b) => a.x - b.x);
+    return `<div style="display:flex;flex-direction:column;gap:16px"><div class="year-head"><b>${y}</b><span class="muted" style="font-size:14px">${items.length}개</span></div><div class="grid">` +
+      items.map(s => `<button type="button" class="ycard" data-id="${s.id}"><span style="display:flex;align-items:center;gap:8px;width:100%"><span class="dot" style="background:${L[s.line].color}"></span><span class="muted" style="font-size:12px">${L[s.line].name}</span><span class="mono muted" style="font-size:12px;margin-left:auto">${esc(s.date)}</span></span>` +
+        `<b style="font-size:17px">${esc(s.name)}</b>${s.contest ? `<span class="muted" style="font-size:12px">${esc(s.contest)}</span>` : ''}<span class="desc">${esc(s.desc)}</span>${resTag(s, 'align-self:flex-start;font-size:12px;padding:3px 10px')}</button>`).join('') +
+      `</div></div>`;
+  }).join('');
+}).catch(() => { $('map').textContent = '데이터를 불러오지 못했습니다. 로컬에서는 python -m http.server로 열어 주세요.'; });
+</script>
+</body>
+</html>
