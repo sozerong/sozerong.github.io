@@ -126,8 +126,13 @@ const $ = id => document.getElementById(id);
 fetch('data/projects.json').then(r => r.json()).then(D => {
   const L = D.lines, ORDER = Object.keys(L), GH = D.github + '/';
   const X = (y, m) => D.years[y][0] + (m - 0.5) / 12 * D.years[y][1];
-  const [uy, um, ud] = D.updated.split('-').map(Number);
-  const NOW = D.years[uy][0] + (um - 1 + ud / 30) / 12 * D.years[uy][1];
+  // "지금" 선은 오늘 날짜로 그림. 설정에 없는 해가 되면 마지막 해 끝에 둠
+  const today = new Date(), lastY = Math.max(...Object.keys(D.years).map(Number));
+  const NOW = D.years[today.getFullYear()]
+    ? D.years[today.getFullYear()][0] + (today.getMonth() + today.getDate() / 31) / 12 * D.years[today.getFullYear()][1]
+    : D.years[lastY][0] + D.years[lastY][1];
+  const pushed = {}; // 저장소 이름 -> 마지막 푸시일 (GitHub API에서 채움)
+  let current = null;
   const S = D.stations.map(s => ({ ...s, x: X(s.year, s.m), y: s.inter ? 243 : L[s.line].y }));
   const result = s => s.award || (s.contestFlag ? (s.pending ? '결과 발표 전' : '출품') : '');
   const chip = k => `<span class="chip" style="background:${L[k].color}14;border-color:${L[k].color}55"><span class="dot" style="background:${L[k].color}"></span>${L[k].name}</span>`;
@@ -168,9 +173,9 @@ fetch('data/projects.json').then(r => r.json()).then(D => {
     }).join('');
 
   function select(id, scroll) {
-    const s = S.find(v => v.id === id);
+    const s = S.find(v => v.id === id); current = id;
     document.querySelectorAll('.st').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
-    const links = [s.repo && `<a href="${GH}${esc(s.repo)}">GitHub 저장소</a>`, s.link && `<a href="${esc(s.link)}">${esc(s.linkLabel)}</a>`].filter(Boolean).join('');
+    const links = [s.repo && `<a href="${GH}${esc(s.repo)}">GitHub 저장소</a>${pushed[s.repo] ? `<span class="mono muted" style="font-size:12px;font-weight:400;align-self:center">마지막 푸시 ${pushed[s.repo]}</span>` : ''}`, s.link && `<a href="${esc(s.link)}">${esc(s.linkLabel)}</a>`].filter(Boolean).join('');
     $('detail').innerHTML =
       `<div class="main"><div class="tags">${chip(s.line)}${s.also ? chip(s.also) : ''}${resTag(s)}<span class="mono muted" style="font-size:14px;margin-left:auto">${esc(s.date)}</span></div>` +
       `<h2>${esc(s.name)}</h2>${s.contest ? `<p class="muted" style="font-size:14px">${esc(s.contest)}</p>` : ''}<p class="desc">${esc(s.desc)}</p>` +
@@ -181,6 +186,16 @@ fetch('data/projects.json').then(r => r.json()).then(D => {
   }
   document.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) select(b.dataset.id, b.classList.contains('ycard')); });
   select(location.hash.slice(1) && S.some(s => s.id === location.hash.slice(1)) ? location.hash.slice(1) : 'seoul');
+
+  // 저장소 수와 마지막 푸시일은 열 때마다 GitHub API에서 가져옴 (실패하면 JSON 값 유지)
+  // ponytail: 비로그인 API는 IP당 시간 60회 제한, 공개 저장소만 보임. 100개 넘으면 페이지 넘김 추가
+  fetch('https://api.github.com/users/' + D.github.split('/').pop() + '/repos?per_page=100').then(r => r.ok ? r.json() : Promise.reject())
+    .then(repos => {
+      repos.forEach(r => pushed[r.name] = r.pushed_at.slice(0, 10).replaceAll('-', '.'));
+      const stat = document.querySelector('#stats .stat:last-child');
+      stat.innerHTML = `<b>${repos.length}</b><span>GitHub 공개 저장소</span>`;
+      select(current);
+    }).catch(() => {});
 
   // 공모전 기록
   const YEARS = Object.keys(D.years).map(Number);
